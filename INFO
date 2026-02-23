@@ -1,0 +1,67 @@
+1. Stored Procedures- A stored procedure is a pre-written set of SQL queries that can be saved and reused.
+- It works like a function in programming: you define it once and call it whenever needed.
+- Benefits:
+    - Saves time by storing frequently used queries.
+    - Makes code reusable and easier to maintain.
+    - Can accept parameters and return results.
+
+Example:
+
+DELIMITER //
+CREATE PROCEDURE GetEmployee(IN empId INT)
+BEGIN
+    SELECT * FROM employees WHERE id = empId;
+END //
+DELIMITER ;
+
+Call it with:
+
+CALL GetEmployee(1);
+
+
+2. Triggers- A trigger is a special stored program that automatically executes when a specific event (INSERT, UPDATE, DELETE) happens on a table.
+- Triggers can run BEFORE or AFTER the event.
+- They are used for:
+    - Auto-updating columns (e.g., timestamps).
+    - Enforcing business rules.
+    - Maintaining audit logs.
+    - Validating data.
+
+Example:
+
+DELIMITER //
+CREATE TRIGGER before_employee_update
+BEFORE UPDATE ON employees
+FOR EACH ROW
+SET NEW.updated_at = NOW();
+DELIMITER ;
+
+Here, updated_at is automatically set before any update on the employees table.
+
+Key difference from procedures:
+- Procedures are manually called.
+- Triggers are automatically fired by table events.
+
+3. Performance Optimization- Refers to improving the speed and efficiency of SQL queries.
+- Includes:
+    - Writing optimized queries.
+    - Avoiding unnecessary data retrieval.
+    - Using proper joins and indexes.
+
+4. Indexing- An index is a data structure that improves the speed of data retrieval.
+- Works like a table of contents in a book — helps find data quickly without scanning the whole table.
+- Syntax:
+
+CREATE INDEX idx_name ON table_name(column_name);
+
+- Example:
+
+CREATE INDEX idx_employee_name ON employees(name);
+
+- Benefits: Faster SELECT queries.
+- Trade-off: Slightly slower INSERT/UPDATE/DELETE because indexes need to be maintained.
+
+Summary- Procedures = reusable, manually called query blocks.
+- Triggers = automatic, event-driven actions on tables.
+- Performance Optimization = making queries faster and more efficient.
+- Indexing = creating shortcuts for faster data lookup.
